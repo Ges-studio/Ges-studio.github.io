@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="GES Urban Intelligence Database — Tehran pilot: an evolving public catalog of urban spatial data and analysis layers.">
+<meta property="og:title" content="GES | Urban Data">
+<meta property="og:description" content="Tehran pilot spatial data catalog and initial district dataset.">
+<link rel="canonical" href="https://ges-studio.github.io/urban-data/">
+<link rel="icon" href="../assets/brand/geometry-of-spatial-economics.svg#symbol" type="image/svg+xml">
+<title>GES | بانک اطلاعات شهری</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="../" aria-label="GES"><img src="../assets/brand/geometry-of-spatial-economics.svg#symbol" alt="" width="44" height="44"><strong>GES</strong></a>
+<div class="nav-end"><a href="../" data-t="home">وب‌سایت شرکت</a><span class="vline"></span><button id="fa" type="button" aria-label="فارسی">FA</button><button id="en" type="button" aria-label="English">EN</button></div>
+</div></header>
+<main class="wrap">
+<section class="hero"><div class="hero-copy"><p class="eyebrow" data-t="pilot">GES LAND / تهران</p><h1 data-t="title">بانک اطلاعات شهری</h1><p class="lead" data-t="intro">کاتالوگ قابل توسعه داده‌های مکانی، ضوابط و اقتصاد شهری برای تحلیل ظرفیت توسعه زمین.</p></div>
+<div class="version"><span data-t="versionLabel">نسخه کاتالوگ</span><strong id="version">—</strong><small id="updated"></small></div></section>
+<section class="summary" aria-label="Catalog summary"><div><span data-t="layers">لایه‌های ثبت‌شده در کاتالوگ</span><strong id="total">—</strong></div><div><span data-t="imported">داده مکانی ثبت‌شده</span><strong id="imported">—</strong></div><div><span data-t="categories">دسته‌های اطلاعاتی</span><strong id="categoryCount">—</strong></div><div><span data-t="sources">مراجع شناسایی‌شده</span><strong id="sourceCount">—</strong></div></section>
+<section class="map-section">
+<div class="map-panel"><div class="panel-top"><div><p class="eyebrow" data-t="dataset">لایه اولیه</p><h2 data-t="mapTitle">مناطق ۲۲گانه تهران</h2></div><span class="status imported" data-t="preliminary">داده اولیه</span></div>
+<div id="mapFrame"><svg id="districtMap" role="group" aria-label="Tehran district polygons" viewBox="0 0 780 420"><text x="390" y="210" text-anchor="middle">…</text></svg></div>
+<div class="map-foot"><span id="selectedDistrict" aria-live="polite"></span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a></div></div>
+<aside class="data-panel"><h2 data-t="initialTitle">داده مکانی واقعی</h2><p data-t="initialDesc">مرزهای ۲۲ منطقه شهرداری از مجموعه منتشرشده OSM استخراج شده‌اند. این هندسه‌ها برای شناخت مقدماتی‌اند و مرز رسمی یا مبنای حقوقی ساخت‌وساز محسوب نمی‌شوند.</p><dl><div><dt data-t="coverage">پوشش</dt><dd data-t="tehran">تهران</dd></div><div><dt data-t="format">فرمت</dt><dd>GeoJSON</dd></div><div><dt data-t="crs">مختصات فایل</dt><dd>EPSG:4326</dd></div><div><dt data-t="records">تعداد عوارض</dt><dd id="featureCount">—</dd></div></dl><a class="primary" href="datasets/GES_Tehran_Starter.gpkg" download data-t="downloadGpkg">دریافت بانک داده (GeoPackage)</a><a class="subtle-link" href="datasets/tehran-districts-osm.geojson" download data-t="downloadGeo">دریافت لایه GIS (GeoJSON)</a><a class="subtle-link" href="https://github.com/Hoseinnematolahi/Iran-district-municipality-Geo-Json/blob/main/Iran-district-municipality_V01.geojson" target="_blank" rel="noopener" data-t="sourceFile">مشاهده منبع اولیه</a></aside>
+</section>
+<section class="catalog" aria-labelledby="catalogTitle"><div class="section-head"><div><h2 id="catalogTitle" data-t="catalogTitle">کاتالوگ لایه‌های اطلاعاتی</h2><p data-t="catalogIntro">منابع و وضعیت تأمین داده‌ها؛ تنها لایه‌های ثبت‌شده دارای فایل مکانی در این نسخه هستند.</p></div><div class="downloads"><button type="button" id="csvBtn" data-t="csv">خروجی CSV نتایج</button><a href="catalog.json" download data-t="json">دریافت JSON کامل</a></div></div>
+<div class="filters"><label class="search"><span data-t="search">جست‌وجو</span><input id="search" type="search" autocomplete="off" placeholder="عنوان لایه، منبع، شناسه…"></label><label><span data-t="category">دسته</span><select id="category"></select></label><label><span data-t="status">وضعیت</span><select id="status"></select></label><label><span data-t="priority">اولویت</span><select id="priority"></select></label><button type="button" id="reset" data-t="reset">پاک کردن</button></div>
+<div class="result-line"><div id="resultCount" aria-live="polite"></div><div class="legend" id="legend"></div></div>
+<div class="table-wrap"><table><thead><tr><th data-t="layer">لایه</th><th data-t="category">دسته</th><th data-t="status">وضعیت</th><th data-t="source">منبع / شیوه تأمین</th><th data-t="priority">اولویت</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" hidden data-t="empty">نتیجه‌ای مطابق فیلترها وجود ندارد.</div></div>
+</section>
+<section class="method"><div><h2 data-t="methodTitle">نحوه توسعه بانک</h2><p data-t="methodDesc">به‌ترتیب تأمین، کنترل کیفیت، استانداردسازی، ثبت نسخه و تحلیل. اطلاعات رسمی و محرمانه فقط پس از احراز مجوز در محیط داخلی نگهداری می‌شوند؛ کاتالوگ عمومی اطلاعات شخصی یا داده اختصاصی کارفرما را منتشر نمی‌کند.</p></div><div><h3 data-t="standards">استاندارد فنی پیشنهادی</h3><p>GeoPackage / PostGIS · EPSG:32639</p><a href="catalog.json" data-t="schema">ساختار قابل خواندن ماشینی</a><p class="muted" data-t="noBackend">این نسخه کاتالوگ ایستا و یک لایه اولیه است؛ بانک فضایی عملیاتی و به‌روزرسانی خودکار هنوز در دست توسعه‌اند.</p></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><strong>GES — Urban Data</strong><a href="../" data-t="home">وب‌سایت شرکت</a></div></footer>
+<noscript><p class="wrap">JavaScript is required for filters and district preview. <a href="catalog.json">Catalog JSON</a> · <a href="datasets/tehran-districts-osm.geojson">GeoJSON data</a></p></noscript>
+</body>
+</html>

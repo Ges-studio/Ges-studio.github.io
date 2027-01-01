@@ -1,0 +1,1957 @@
+{
+  "title": "GES Urban Intelligence Database",
+  "version": "0.1.0",
+  "updated_at": "2027-01-01",
+  "pilot_city": "Tehran",
+  "target_crs": "EPSG:32639",
+  "web_crs": "EPSG:4326",
+  "status_key": {
+    "imported": {
+      "fa": "داده ثبت شده",
+      "en": "Data imported"
+    },
+    "available": {
+      "fa": "منبع قابل دریافت",
+      "en": "Source available"
+    },
+    "verify": {
+      "fa": "نیازمند بررسی",
+      "en": "Needs verification"
+    },
+    "request": {
+      "fa": "نیازمند تأمین",
+      "en": "To acquire"
+    },
+    "derived": {
+      "fa": "تحلیل تولیدی",
+      "en": "To derive"
+    }
+  },
+  "categories": [
+    {
+      "id": "base",
+      "fa": "نقشه پایه و تقسیمات",
+      "en": "Basemap & boundaries"
+    },
+    {
+      "id": "parcels",
+      "fa": "زمین و قطعات",
+      "en": "Land & parcels"
+    },
+    {
+      "id": "buildings",
+      "fa": "ساختمان و بافت",
+      "en": "Buildings & morphology"
+    },
+    {
+      "id": "regulations",
+      "fa": "ضوابط شهرسازی",
+      "en": "Planning regulations"
+    },
+    {
+      "id": "market",
+      "fa": "بازار و اقتصاد املاک",
+      "en": "Real estate market"
+    },
+    {
+      "id": "transport",
+      "fa": "حمل‌ونقل و دسترسی",
+      "en": "Transport & accessibility"
+    },
+    {
+      "id": "services",
+      "fa": "خدمات و فعالیت‌های شهری",
+      "en": "Urban services"
+    },
+    {
+      "id": "demographics",
+      "fa": "جمعیت و اجتماع",
+      "en": "Demographics"
+    },
+    {
+      "id": "environment",
+      "fa": "محیط‌زیست و توپوگرافی",
+      "en": "Environment & terrain"
+    },
+    {
+      "id": "risk",
+      "fa": "مخاطرات و محدودیت‌ها",
+      "en": "Hazards & constraints"
+    },
+    {
+      "id": "projects",
+      "fa": "پروژه‌های توسعه",
+      "en": "Development projects"
+    },
+    {
+      "id": "analytics",
+      "fa": "تحلیل‌های اختصاصی GES",
+      "en": "GES analytics"
+    }
+  ],
+  "sources": [
+    {
+      "id": "osm",
+      "name": "OpenStreetMap / Geofabrik",
+      "url": "https://download.geofabrik.de/asia/iran/index.html",
+      "license": "ODbL 1.0",
+      "format": "GPKG / SHP / PBF",
+      "note_fa": "داده خام کشور؛ برش تهران و کنترل کامل بودن لازم است.",
+      "note_en": "National extract; clip and check completeness."
+    },
+    {
+      "id": "osm_districts",
+      "name": "OSM district extract — Hoseinnematolahi",
+      "url": "https://github.com/Hoseinnematolahi/Iran-district-municipality-Geo-Json/blob/main/Iran-district-municipality_V01.geojson",
+      "license": "ODbL 1.0",
+      "format": "GeoJSON",
+      "note_fa": "استخراج OSM؛ تاریخ برداشت منبع مشخص نیست. ۲۲ منطقه تهران جدا شده‌اند.",
+      "note_en": "OSM extract; source capture date unknown. 22 Tehran districts filtered."
+    },
+    {
+      "id": "tehran_gdb",
+      "name": "Tehran GDB — mttaherpoor",
+      "url": "https://github.com/mttaherpoor/Tehran-gdbs",
+      "license": "License / provenance to verify",
+      "format": "GDB",
+      "note_fa": "تجمیع غیررسمی؛ تاریخ، کدها و مجوز بازنشر پیش از استفاده کنترل شود.",
+      "note_en": "Unofficial compilation; verify date, codes and redistribution rights."
+    },
+    {
+      "id": "municipality",
+      "name": "Tehran Municipality / Data Tehran",
+      "url": "https://data.tehran.ir/",
+      "license": "Official access / permission",
+      "format": "GIS / CSV",
+      "note_fa": "دسترسی مستقیم در بررسی اولیه تأیید نشد؛ استعلام یا دریافت رسمی.",
+      "note_en": "Direct access not verified; obtain through official channels."
+    },
+    {
+      "id": "map_tehran",
+      "name": "Map Tehran",
+      "url": "https://map.tehran.ir/",
+      "license": "Official access / permission",
+      "format": "GIS / Web map",
+      "note_fa": "مرجع بالقوه استعلام و تطبیق؛ دریافت انبوه تأیید نشده است.",
+      "note_en": "Potential official reference; bulk download not verified."
+    },
+    {
+      "id": "worldpop",
+      "name": "WorldPop — Iran population",
+      "url": "https://hub.worldpop.org/geodata/summary?id=73837",
+      "license": "CC BY 4.0 / ODbL depending on dataset",
+      "format": "GeoTIFF",
+      "note_fa": "برآورد جمعیت ۲۰۲۳ در شبکه حدود ۱۰۰ متر؛ محصول R2025A.",
+      "note_en": "2023 estimated population around 100 m; R2025A product."
+    },
+    {
+      "id": "worldpop_age",
+      "name": "WorldPop — Iran age / sex",
+      "url": "https://hub.worldpop.org/geodata/summary?id=104847",
+      "license": "Check dataset-specific licence",
+      "format": "GeoTIFF",
+      "note_fa": "برآورد ۲۰۲۵؛ داده فردی نیست.",
+      "note_en": "2025 modeled estimates, not individual data."
+    },
+    {
+      "id": "ghsl",
+      "name": "European Commission — GHSL",
+      "url": "https://human-settlement.emergency.copernicus.eu/dataDownload.php",
+      "license": "Check product licence",
+      "format": "Raster",
+      "note_fa": "داده‌های ساخت‌وساز و جمعیت؛ پرتال در بررسی ۱ ژانویه ۲۰۲۷ موقتاً در دسترس نبود.",
+      "note_en": "Built-up and population data; portal temporarily unavailable on 1 Jan 2027."
+    },
+    {
+      "id": "ms_buildings",
+      "name": "Microsoft Global ML Building Footprints",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+      "license": "CDLA Permissive 2.0; verify version",
+      "format": "GeoJSON",
+      "note_fa": "مرزهای تخمینی ساختمان؛ نیازمند آزمون پوشش تهران.",
+      "note_en": "Estimated footprints; validate Tehran coverage."
+    },
+    {
+      "id": "overture",
+      "name": "Overture Maps",
+      "url": "https://docs.overturemaps.org/getting-data/cloud-sources/",
+      "license": "Theme-specific open licence",
+      "format": "GeoParquet",
+      "note_fa": "نسخه‌بندی ماهانه؛ پوشش محلی و مجوز را کنترل کنید.",
+      "note_en": "Monthly releases; verify local coverage and licence."
+    },
+    {
+      "id": "dem",
+      "name": "Copernicus GLO-30 DEM",
+      "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "license": "Copernicus DEM terms",
+      "format": "Raster",
+      "note_fa": "مدل رقومی سطح ۳۰ متری؛ مدل دقیق زمین یا نقشه اجرایی نیست.",
+      "note_en": "30 m surface model, not engineering-grade terrain."
+    },
+    {
+      "id": "worldcover",
+      "name": "ESA WorldCover",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "license": "Check product licence",
+      "format": "GeoTIFF",
+      "note_fa": "پوشش زمین ۲۰۲۰/۲۰۲۱، ۱۰ متر؛ بازبینی دسترسی لازم است.",
+      "note_en": "2020/2021 land cover, 10 m; recheck access."
+    },
+    {
+      "id": "sentinel",
+      "name": "Copernicus Data Space Ecosystem",
+      "url": "https://dataspace.copernicus.eu/",
+      "license": "Copernicus Sentinel data terms",
+      "format": "Raster",
+      "note_fa": "تصاویر Sentinel؛ شاخص‌ها نیازمند پردازش هستند.",
+      "note_en": "Sentinel imagery; derived indicators require processing."
+    },
+    {
+      "id": "landsat",
+      "name": "USGS Landsat Collection 2",
+      "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature",
+      "license": "USGS open data",
+      "format": "Raster",
+      "note_fa": "دمای سطح زمین؛ تاریخ تصویر و ابرناکی کنترل شود.",
+      "note_en": "Surface temperature; check acquisition date and cloud."
+    },
+    {
+      "id": "subsidence",
+      "name": "COMET-LiCS Subsidence Portal",
+      "url": "https://comet-subsidencedb.org/",
+      "license": "Check product terms",
+      "format": "InSAR",
+      "note_fa": "پایش فرونشست؛ نیاز به انتخاب محدوده و بازه زمانی.",
+      "note_en": "Subsidence monitoring; select area and time range."
+    },
+    {
+      "id": "statistics",
+      "name": "Statistical Center of Iran",
+      "url": "https://amar.org.ir/",
+      "license": "Official access / permission",
+      "format": "CSV / GIS",
+      "note_fa": "دریافت آمار تجمیعی؛ بلوک‌های به‌روز نیازمند استعلام.",
+      "note_en": "Aggregate statistics; recent census blocks require inquiry."
+    },
+    {
+      "id": "market",
+      "name": "GES Market Observatory",
+      "url": "",
+      "license": "Licensed data / internal research",
+      "format": "CSV / Point",
+      "note_fa": "در دست طراحی؛ قیمت آگهی از معامله قطعی جدا خواهد بود.",
+      "note_en": "Planned observatory; asking and transaction prices kept separate."
+    },
+    {
+      "id": "official",
+      "name": "Competent public authorities",
+      "url": "",
+      "license": "Permission required",
+      "format": "GIS / Document",
+      "note_fa": "داده‌های رسمی شهرداری، ثبت اسناد، نهاد طرح جامع، سایر متولیان؛ هنوز دریافت نشده‌اند.",
+      "note_en": "Official data from relevant authorities; not acquired."
+    },
+    {
+      "id": "ges",
+      "name": "GES analysis pipeline",
+      "url": "",
+      "license": "GES derived output; upstream licences apply",
+      "format": "GIS / Raster / Table",
+      "note_fa": "تحلیل تولیدی؛ پس از تأمین ورودی و اعتبارسنجی.",
+      "note_en": "Derived analysis after acquiring and validating inputs."
+    }
+  ],
+  "layers": [
+    {
+      "id": "districts",
+      "category": "base",
+      "name_fa": "مرز مناطق ۲۲گانه تهران",
+      "name_en": "22 municipal districts",
+      "geometry": "Polygon",
+      "stage": "imported",
+      "priority": "P1",
+      "source_ids": [
+        "osm_districts",
+        "map_tehran"
+      ],
+      "note_fa": "داده غیررسمی OSM؛ ۲۲ پلیگون، نیازمند تطبیق رسمی.",
+      "note_en": "Preliminary OSM polygons; 22 features; official validation pending.",
+      "file": "datasets/tehran-districts-osm.geojson",
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": 22,
+      "source_date": null
+    },
+    {
+      "id": "city_limits",
+      "category": "base",
+      "name_fa": "محدوده قانونی شهر",
+      "name_en": "Official city limits",
+      "geometry": "Polygon",
+      "stage": "verify",
+      "priority": "P1",
+      "source_ids": [
+        "map_tehran",
+        "municipality"
+      ],
+      "note_fa": "مرز قانونی مستقل از گستره ساخت‌وساز.",
+      "note_en": "Legal boundary distinct from built-up extent.",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "neighborhoods",
+      "category": "base",
+      "name_fa": "مرز محلات",
+      "name_en": "Neighborhood boundaries",
+      "geometry": "Polygon",
+      "stage": "verify",
+      "priority": "P1",
+      "source_ids": [
+        "tehran_gdb",
+        "map_tehran"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "census_blocks",
+      "category": "base",
+      "name_fa": "بلوک‌های آماری",
+      "name_en": "Census blocks",
+      "geometry": "Polygon",
+      "stage": "request",
+      "priority": "P1",
+      "source_ids": [
+        "statistics",
+        "municipality"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "imagery",
+      "category": "base",
+      "name_fa": "تصاویر ماهواره‌ای",
+      "name_en": "Satellite imagery",
+      "geometry": "Raster",
+      "stage": "available",
+      "priority": "P2",
+      "source_ids": [
+        "sentinel"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "parcels",
+      "category": "parcels",
+      "name_fa": "قطعات و پلاک‌های ملکی",
+      "name_en": "Cadastral parcels",
+      "geometry": "Polygon",
+      "stage": "request",
+      "priority": "P1",
+      "source_ids": [
+        "official",
+        "municipality"
+      ],
+      "note_fa": "شناسه قطعه و هندسه مجاز؛ بدون اطلاعات شخصی مالکان.",
+      "note_en": "Authorized parcel ID and geometry; no owner personal data.",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "land_use_existing",
+      "category": "parcels",
+      "name_fa": "کاربری وضع موجود",
+      "name_en": "Existing land use",
+      "geometry": "Polygon",
+      "stage": "verify",
+      "priority": "P1",
+      "source_ids": [
+        "tehran_gdb",
+        "municipality",
+        "overture"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "vacant_land",
+      "category": "parcels",
+      "name_fa": "اراضی بایر و خالی",
+      "name_en": "Vacant land",
+      "geometry": "Polygon",
+      "stage": "derived",
+      "priority": "P1",
+      "source_ids": [
+        "ges",
+        "sentinel"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "parcel_size",
+      "category": "parcels",
+      "name_fa": "دانه‌بندی و مساحت قطعات",
+      "name_en": "Parcel size & morphology",
+      "geometry": "Polygon",
+      "stage": "derived",
+      "priority": "P2",
+      "source_ids": [
+        "ges"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "frontage",
+      "category": "parcels",
+      "name_fa": "بر و عمق قطعات",
+      "name_en": "Frontage & depth",
+      "geometry": "Polygon",
+      "stage": "derived",
+      "priority": "P2",
+      "source_ids": [
+        "ges"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "footprints",
+      "category": "buildings",
+      "name_fa": "سطح اشغال بناها",
+      "name_en": "Building footprints",
+      "geometry": "Polygon",
+      "stage": "available",
+      "priority": "P1",
+      "source_ids": [
+        "ms_buildings",
+        "osm",
+        "overture"
+      ],
+      "note_fa": "مرز بنا با مرز مالکیت یکسان نیست.",
+      "note_en": "Building footprint is not a cadastral parcel.",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "floors",
+      "category": "buildings",
+      "name_fa": "تعداد طبقات",
+      "name_en": "Building storeys",
+      "geometry": "Polygon",
+      "stage": "request",
+      "priority": "P1",
+      "source_ids": [
+        "municipality"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "height",
+      "category": "buildings",
+      "name_fa": "ارتفاع ساختمان‌ها",
+      "name_en": "Building heights",
+      "geometry": "Raster",
+      "stage": "verify",
+      "priority": "P2",
+      "source_ids": [
+        "ghsl",
+        "ms_buildings"
+      ],
+      "note_fa": "داده‌های شبکه‌ای یا تخمینی، نه ارتفاع رسمی هر بنا.",
+      "note_en": "Gridded or estimated, not authoritative individual heights.",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "age",
+      "category": "buildings",
+      "name_fa": "قدمت ساختمان‌ها",
+      "name_en": "Building age",
+      "geometry": "Polygon",
+      "stage": "request",
+      "priority": "P1",
+      "source_ids": [
+        "municipality"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "quality",
+      "category": "buildings",
+      "name_fa": "کیفیت و دوام ابنیه",
+      "name_en": "Building condition",
+      "geometry": "Polygon",
+      "stage": "request",
+      "priority": "P2",
+      "source_ids": [
+        "municipality"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "built_density",
+      "category": "buildings",
+      "name_fa": "تراکم ساختمانی موجود",
+      "name_en": "Existing floor area ratio",
+      "geometry": "Polygon",
+      "stage": "derived",
+      "priority": "P1",
+      "source_ids": [
+        "ges"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "urban_form",
+      "category": "buildings",
+      "name_fa": "ریخت‌شناسی بافت شهری",
+      "name_en": "Urban morphology",
+      "geometry": "Polygon",
+      "stage": "derived",
+      "priority": "P2",
+      "source_ids": [
+        "ges"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "zoning",
+      "category": "regulations",
+      "name_fa": "پهنه‌بندی طرح تفصیلی",
+      "name_en": "Statutory zoning",
+      "geometry": "Polygon",
+      "stage": "verify",
+      "priority": "P1",
+      "source_ids": [
+        "map_tehran",
+        "tehran_gdb"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "planned_use",
+      "category": "regulations",
+      "name_fa": "کاربری پیشنهادی",
+      "name_en": "Planned land use",
+      "geometry": "Polygon",
+      "stage": "request",
+      "priority": "P1",
+      "source_ids": [
+        "official",
+        "municipality"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "permitted_far",
+      "category": "regulations",
+      "name_fa": "تراکم مجاز",
+      "name_en": "Permitted FAR",
+      "geometry": "Table",
+      "stage": "derived",
+      "priority": "P1",
+      "source_ids": [
+        "ges",
+        "official"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "permitted_coverage",
+      "category": "regulations",
+      "name_fa": "سطح اشغال مجاز",
+      "name_en": "Permitted site coverage",
+      "geometry": "Table",
+      "stage": "derived",
+      "priority": "P1",
+      "source_ids": [
+        "ges",
+        "official"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "permitted_height",
+      "category": "regulations",
+      "name_fa": "ارتفاع و طبقات مجاز",
+      "name_en": "Permitted height & storeys",
+      "geometry": "Table",
+      "stage": "derived",
+      "priority": "P1",
+      "source_ids": [
+        "ges",
+        "official"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "article5",
+      "category": "regulations",
+      "name_fa": "مصوبات کمیسیون ماده پنج",
+      "name_en": "Article 5 decisions",
+      "geometry": "Document",
+      "stage": "request",
+      "priority": "P1",
+      "source_ids": [
+        "official"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "street_widening",
+      "category": "regulations",
+      "name_fa": "محورهای تعریضی و اصلاحی",
+      "name_en": "Street widening proposals",
+      "geometry": "Line",
+      "stage": "request",
+      "priority": "P1",
+      "source_ids": [
+        "municipality"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "worn_fabric",
+      "category": "regulations",
+      "name_fa": "بافت فرسوده",
+      "name_en": "Regeneration areas",
+      "geometry": "Polygon",
+      "stage": "verify",
+      "priority": "P2",
+      "source_ids": [
+        "map_tehran",
+        "municipality"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "heritage",
+      "category": "regulations",
+      "name_fa": "بافت تاریخی و عرصه‌های واجد ارزش",
+      "name_en": "Heritage areas",
+      "geometry": "Polygon",
+      "stage": "request",
+      "priority": "P1",
+      "source_ids": [
+        "official"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "permits",
+      "category": "regulations",
+      "name_fa": "پروانه‌های ساختمانی",
+      "name_en": "Building permits",
+      "geometry": "Table",
+      "stage": "request",
+      "priority": "P2",
+      "source_ids": [
+        "municipality"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "strategic_reserve",
+      "category": "regulations",
+      "name_fa": "اراضی ذخیره توسعه",
+      "name_en": "Strategic development reserves",
+      "geometry": "Polygon",
+      "stage": "request",
+      "priority": "P2",
+      "source_ids": [
+        "official"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "residential_sale",
+      "category": "market",
+      "name_fa": "قیمت فروش مسکونی",
+      "name_en": "Residential sale prices",
+      "geometry": "Table",
+      "stage": "request",
+      "priority": "P1",
+      "source_ids": [
+        "market"
+      ],
+      "note_fa": "از قیمت پیشنهادی آگهی تفکیک شود و داده‌های فردی منتشر نشود.",
+      "note_en": "Distinguish asking from closed prices; no personal data.",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "land_price",
+      "category": "market",
+      "name_fa": "قیمت زمین و املاک کلنگی",
+      "name_en": "Land & redevelopment prices",
+      "geometry": "Table",
+      "stage": "request",
+      "priority": "P1",
+      "source_ids": [
+        "market"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "rents",
+      "category": "market",
+      "name_fa": "اجاره‌بهای مسکونی",
+      "name_en": "Residential rents",
+      "geometry": "Table",
+      "stage": "request",
+      "priority": "P1",
+      "source_ids": [
+        "market"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "commercial_price",
+      "category": "market",
+      "name_fa": "قیمت املاک تجاری",
+      "name_en": "Commercial property prices",
+      "geometry": "Table",
+      "stage": "request",
+      "priority": "P2",
+      "source_ids": [
+        "market"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "office_price",
+      "category": "market",
+      "name_fa": "قیمت املاک اداری",
+      "name_en": "Office prices",
+      "geometry": "Table",
+      "stage": "request",
+      "priority": "P2",
+      "source_ids": [
+        "market"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "transaction_count",
+      "category": "market",
+      "name_fa": "حجم معاملات",
+      "name_en": "Transaction volumes",
+      "geometry": "Table",
+      "stage": "request",
+      "priority": "P1",
+      "source_ids": [
+        "market",
+        "statistics"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "price_history",
+      "category": "market",
+      "name_fa": "روند تغییرات قیمت",
+      "name_en": "Price time series",
+      "geometry": "Table",
+      "stage": "derived",
+      "priority": "P1",
+      "source_ids": [
+        "ges",
+        "market"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "new_supply",
+      "category": "market",
+      "name_fa": "عرضه واحدهای نوساز",
+      "name_en": "New-build supply",
+      "geometry": "Table",
+      "stage": "request",
+      "priority": "P2",
+      "source_ids": [
+        "market",
+        "municipality"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "construction_cost",
+      "category": "market",
+      "name_fa": "هزینه ساخت تیپ‌های بنا",
+      "name_en": "Construction costs",
+      "geometry": "Table",
+      "stage": "request",
+      "priority": "P1",
+      "source_ids": [
+        "market"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "municipal_fees",
+      "category": "market",
+      "name_fa": "عوارض و هزینه پروانه",
+      "name_en": "Municipal charges",
+      "geometry": "Table",
+      "stage": "request",
+      "priority": "P1",
+      "source_ids": [
+        "municipality"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "absorption",
+      "category": "market",
+      "name_fa": "سرعت جذب و فروش",
+      "name_en": "Market absorption",
+      "geometry": "Table",
+      "stage": "derived",
+      "priority": "P2",
+      "source_ids": [
+        "ges",
+        "market"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "rental_yield",
+      "category": "market",
+      "name_fa": "بازده اجاره‌داری",
+      "name_en": "Rental yield",
+      "geometry": "Table",
+      "stage": "derived",
+      "priority": "P2",
+      "source_ids": [
+        "ges",
+        "market"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "roads",
+      "category": "transport",
+      "name_fa": "شبکه معابر",
+      "name_en": "Road network",
+      "geometry": "Line",
+      "stage": "available",
+      "priority": "P1",
+      "source_ids": [
+        "osm",
+        "overture"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "road_hierarchy",
+      "category": "transport",
+      "name_fa": "سلسله‌مراتب معابر",
+      "name_en": "Road classification",
+      "geometry": "Line",
+      "stage": "available",
+      "priority": "P1",
+      "source_ids": [
+        "osm",
+        "overture"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "metro_lines",
+      "category": "transport",
+      "name_fa": "خطوط مترو",
+      "name_en": "Metro lines",
+      "geometry": "Line",
+      "stage": "available",
+      "priority": "P1",
+      "source_ids": [
+        "osm"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "metro_stations",
+      "category": "transport",
+      "name_fa": "ایستگاه‌های مترو",
+      "name_en": "Metro stations",
+      "geometry": "Point",
+      "stage": "available",
+      "priority": "P1",
+      "source_ids": [
+        "osm"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "brt",
+      "category": "transport",
+      "name_fa": "خطوط و ایستگاه‌های BRT",
+      "name_en": "BRT routes & stops",
+      "geometry": "Mixed",
+      "stage": "verify",
+      "priority": "P2",
+      "source_ids": [
+        "osm",
+        "map_tehran"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "bus_stops",
+      "category": "transport",
+      "name_fa": "ایستگاه‌های اتوبوس",
+      "name_en": "Bus stops",
+      "geometry": "Point",
+      "stage": "available",
+      "priority": "P2",
+      "source_ids": [
+        "osm"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "parking",
+      "category": "transport",
+      "name_fa": "پارکینگ‌های عمومی",
+      "name_en": "Public parking",
+      "geometry": "Mixed",
+      "stage": "available",
+      "priority": "P2",
+      "source_ids": [
+        "osm"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "walk_isochrones",
+      "category": "transport",
+      "name_fa": "حوزه دسترسی پیاده",
+      "name_en": "Walking isochrones",
+      "geometry": "Polygon",
+      "stage": "derived",
+      "priority": "P2",
+      "source_ids": [
+        "ges",
+        "osm"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "network_centrality",
+      "category": "transport",
+      "name_fa": "مرکزیت و اتصال شبکه",
+      "name_en": "Network centrality",
+      "geometry": "Line",
+      "stage": "derived",
+      "priority": "P2",
+      "source_ids": [
+        "ges",
+        "osm"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "retail",
+      "category": "services",
+      "name_fa": "مراکز تجاری و بازارها",
+      "name_en": "Retail & markets",
+      "geometry": "Point",
+      "stage": "available",
+      "priority": "P1",
+      "source_ids": [
+        "osm",
+        "overture"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "employment",
+      "category": "services",
+      "name_fa": "مراکز اداری و اشتغال",
+      "name_en": "Offices & employment",
+      "geometry": "Point",
+      "stage": "verify",
+      "priority": "P2",
+      "source_ids": [
+        "osm",
+        "overture",
+        "municipality"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "education",
+      "category": "services",
+      "name_fa": "مدارس و مراکز آموزشی",
+      "name_en": "Education facilities",
+      "geometry": "Point",
+      "stage": "available",
+      "priority": "P2",
+      "source_ids": [
+        "osm",
+        "overture"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "health",
+      "category": "services",
+      "name_fa": "مراکز درمانی",
+      "name_en": "Health facilities",
+      "geometry": "Point",
+      "stage": "available",
+      "priority": "P2",
+      "source_ids": [
+        "osm",
+        "overture"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "green_space",
+      "category": "services",
+      "name_fa": "پارک‌ها و فضاهای سبز",
+      "name_en": "Parks & green space",
+      "geometry": "Polygon",
+      "stage": "available",
+      "priority": "P1",
+      "source_ids": [
+        "osm",
+        "overture"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "culture",
+      "category": "services",
+      "name_fa": "مراکز فرهنگی و تفریحی",
+      "name_en": "Cultural & recreational POIs",
+      "geometry": "Point",
+      "stage": "available",
+      "priority": "P2",
+      "source_ids": [
+        "osm",
+        "overture"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "population",
+      "category": "demographics",
+      "name_fa": "جمعیت و تراکم",
+      "name_en": "Population distribution",
+      "geometry": "Raster",
+      "stage": "available",
+      "priority": "P1",
+      "source_ids": [
+        "worldpop"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "age_structure",
+      "category": "demographics",
+      "name_fa": "ساختار سنی جمعیت",
+      "name_en": "Population age structure",
+      "geometry": "Raster",
+      "stage": "available",
+      "priority": "P2",
+      "source_ids": [
+        "worldpop_age"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "households",
+      "category": "demographics",
+      "name_fa": "تعداد و بُعد خانوار",
+      "name_en": "Households & household size",
+      "geometry": "Table",
+      "stage": "request",
+      "priority": "P2",
+      "source_ids": [
+        "statistics"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "housing",
+      "category": "demographics",
+      "name_fa": "تعداد واحدهای مسکونی",
+      "name_en": "Housing unit counts",
+      "geometry": "Table",
+      "stage": "request",
+      "priority": "P1",
+      "source_ids": [
+        "statistics"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "employment_stats",
+      "category": "demographics",
+      "name_fa": "ویژگی‌های اشتغال",
+      "name_en": "Employment statistics",
+      "geometry": "Table",
+      "stage": "request",
+      "priority": "P2",
+      "source_ids": [
+        "statistics"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "tenure",
+      "category": "demographics",
+      "name_fa": "مالکیت و اجاره‌نشینی",
+      "name_en": "Housing tenure",
+      "geometry": "Table",
+      "stage": "request",
+      "priority": "P2",
+      "source_ids": [
+        "statistics"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "welfare",
+      "category": "demographics",
+      "name_fa": "شاخص‌های تجمیعی رفاه",
+      "name_en": "Aggregate welfare indicators",
+      "geometry": "Table",
+      "stage": "request",
+      "priority": "P2",
+      "source_ids": [
+        "statistics",
+        "municipality"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "elevation",
+      "category": "environment",
+      "name_fa": "مدل رقومی ارتفاع",
+      "name_en": "Digital surface elevation",
+      "geometry": "Raster",
+      "stage": "available",
+      "priority": "P1",
+      "source_ids": [
+        "dem"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "slope",
+      "category": "environment",
+      "name_fa": "شیب زمین",
+      "name_en": "Slope",
+      "geometry": "Raster",
+      "stage": "derived",
+      "priority": "P1",
+      "source_ids": [
+        "ges",
+        "dem"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "aspect",
+      "category": "environment",
+      "name_fa": "جهت شیب",
+      "name_en": "Aspect",
+      "geometry": "Raster",
+      "stage": "derived",
+      "priority": "P2",
+      "source_ids": [
+        "ges",
+        "dem"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "cover",
+      "category": "environment",
+      "name_fa": "پوشش زمین",
+      "name_en": "Land cover",
+      "geometry": "Raster",
+      "stage": "verify",
+      "priority": "P2",
+      "source_ids": [
+        "worldcover"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "ndvi",
+      "category": "environment",
+      "name_fa": "شاخص پوشش گیاهی",
+      "name_en": "NDVI vegetation index",
+      "geometry": "Raster",
+      "stage": "derived",
+      "priority": "P2",
+      "source_ids": [
+        "ges",
+        "sentinel"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "surface_temperature",
+      "category": "environment",
+      "name_fa": "دمای سطح زمین",
+      "name_en": "Land surface temperature",
+      "geometry": "Raster",
+      "stage": "available",
+      "priority": "P2",
+      "source_ids": [
+        "landsat"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "heat_islands",
+      "category": "environment",
+      "name_fa": "جزایر حرارتی",
+      "name_en": "Urban heat islands",
+      "geometry": "Raster",
+      "stage": "derived",
+      "priority": "P2",
+      "source_ids": [
+        "ges",
+        "landsat"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "waterways",
+      "category": "environment",
+      "name_fa": "آبراهه‌ها و روددره‌ها",
+      "name_en": "Waterways & river valleys",
+      "geometry": "Line",
+      "stage": "verify",
+      "priority": "P2",
+      "source_ids": [
+        "osm",
+        "municipality"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "air_quality",
+      "category": "environment",
+      "name_fa": "آلودگی هوا",
+      "name_en": "Air-quality observations",
+      "geometry": "Point",
+      "stage": "request",
+      "priority": "P2",
+      "source_ids": [
+        "official"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "noise",
+      "category": "environment",
+      "name_fa": "آلودگی صوتی",
+      "name_en": "Noise exposure",
+      "geometry": "Raster",
+      "stage": "request",
+      "priority": "P2",
+      "source_ids": [
+        "official"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "faults",
+      "category": "risk",
+      "name_fa": "حریم گسل‌های مصوب",
+      "name_en": "Official fault buffers",
+      "geometry": "Polygon",
+      "stage": "request",
+      "priority": "P1",
+      "source_ids": [
+        "official"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "flood",
+      "category": "risk",
+      "name_fa": "پهنه مخاطره سیلاب",
+      "name_en": "Flood susceptibility",
+      "geometry": "Polygon",
+      "stage": "derived",
+      "priority": "P1",
+      "source_ids": [
+        "ges",
+        "official"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "subsidence",
+      "category": "risk",
+      "name_fa": "فرونشست زمین",
+      "name_en": "Land subsidence",
+      "geometry": "Raster",
+      "stage": "verify",
+      "priority": "P1",
+      "source_ids": [
+        "subsidence"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "qanats",
+      "category": "risk",
+      "name_fa": "مسیر قنوات و حریم",
+      "name_en": "Qanats & buffers",
+      "geometry": "Line",
+      "stage": "request",
+      "priority": "P1",
+      "source_ids": [
+        "official"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "easements",
+      "category": "risk",
+      "name_fa": "حریم تأسیسات و زیرساخت",
+      "name_en": "Infrastructure easements",
+      "geometry": "Polygon",
+      "stage": "request",
+      "priority": "P1",
+      "source_ids": [
+        "official"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "urban_projects",
+      "category": "projects",
+      "name_fa": "پروژه‌های شهری و زیرساختی",
+      "name_en": "Urban & infrastructure projects",
+      "geometry": "Point",
+      "stage": "verify",
+      "priority": "P2",
+      "source_ids": [
+        "municipality",
+        "map_tehran"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "future_transit",
+      "category": "projects",
+      "name_fa": "خطوط آتی حمل‌ونقل",
+      "name_en": "Future transport corridors",
+      "geometry": "Line",
+      "stage": "request",
+      "priority": "P2",
+      "source_ids": [
+        "official"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "development_pipeline",
+      "category": "projects",
+      "name_fa": "پروژه‌های توسعه املاک",
+      "name_en": "Development pipeline",
+      "geometry": "Point",
+      "stage": "request",
+      "priority": "P2",
+      "source_ids": [
+        "market",
+        "municipality"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "unused_capacity",
+      "category": "analytics",
+      "name_fa": "ظرفیت توسعه تحقق‌نیافته",
+      "name_en": "Residual development capacity",
+      "geometry": "Polygon",
+      "stage": "derived",
+      "priority": "P1",
+      "source_ids": [
+        "ges"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "parcel_assembly",
+      "category": "analytics",
+      "name_fa": "قابلیت تجمیع پلاک‌ها",
+      "name_en": "Parcel assembly potential",
+      "geometry": "Polygon",
+      "stage": "derived",
+      "priority": "P1",
+      "source_ids": [
+        "ges"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "investment_suitability",
+      "category": "analytics",
+      "name_fa": "مطلوبیت سرمایه‌گذاری ملکی",
+      "name_en": "Investment suitability",
+      "geometry": "Polygon",
+      "stage": "derived",
+      "priority": "P1",
+      "source_ids": [
+        "ges"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "land_value",
+      "category": "analytics",
+      "name_fa": "ارزش مکانی زمین",
+      "name_en": "Spatial land value",
+      "geometry": "Raster",
+      "stage": "derived",
+      "priority": "P1",
+      "source_ids": [
+        "ges"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "tod",
+      "category": "analytics",
+      "name_fa": "فرصت‌های توسعه مبتنی بر حمل‌ونقل",
+      "name_en": "Transit-oriented development",
+      "geometry": "Polygon",
+      "stage": "derived",
+      "priority": "P2",
+      "source_ids": [
+        "ges"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    },
+    {
+      "id": "development_risk",
+      "category": "analytics",
+      "name_fa": "ریسک توسعه",
+      "name_en": "Development risk",
+      "geometry": "Polygon",
+      "stage": "derived",
+      "priority": "P1",
+      "source_ids": [
+        "ges"
+      ],
+      "note_fa": "",
+      "note_en": "",
+      "file": null,
+      "scope": "Tehran",
+      "updated_at": "2027-01-01",
+      "record_count": null,
+      "source_date": null
+    }
+  ],
+  "starter_database": {
+    "file": "datasets/GES_Tehran_Starter.gpkg",
+    "spatial_layer": "tehran_districts_osm",
+    "spatial_feature_count": 22,
+    "catalog_tables": [
+      "ges_catalog_layers",
+      "ges_catalog_sources",
+      "ges_catalog_categories",
+      "ges_catalog_metadata"
+    ],
+    "crs": "EPSG:4326",
+    "official_verified": false
+  }
+}
